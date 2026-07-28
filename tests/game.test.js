@@ -1,0 +1,12 @@
+const fs = require('fs');
+const assert = require('assert');
+const html = fs.readFileSync('index.html','utf8');
+const js = fs.readFileSync('game.js','utf8');
+const css = fs.readFileSync('styles.css','utf8');
+assert(html.includes('<canvas id="game"'), 'canvas missing');
+assert(html.includes('data-control="left"') && html.includes('data-control="right"') && html.includes('data-control="jump"'), 'touch controls missing');
+assert(js.includes("type:'walker'") && js.includes("type:'hopper'"), 'enemy types missing');
+assert(js.includes("endGame(true,'STAGE CLEAR!')"), 'goal flow missing');
+assert(css.includes('touch-action: none'), 'touch safeguards missing');
+assert(!/mario|nintendo|goomba|koopa/i.test(html + js + css), 'copyrighted character naming detected');
+console.log('All static tests passed.');
