@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#101b36" />
+  <title>Starbound Sprint</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hud" aria-label="ゲーム情報">
+      <div><span class="hud-label">SCORE</span><strong id="score">000000</strong></div>
+      <div><span class="hud-label">COINS</span><strong id="coins">00</strong></div>
+      <div><span class="hud-label">LIFE</span><strong id="lives">3</strong></div>
+      <div><span class="hud-label">TIME</span><strong id="time">180</strong></div>
+    </header>
+    <section class="game-frame" aria-label="Starbound Sprint ゲーム画面">
+      <canvas id="game" width="960" height="540"></canvas>
+      <div id="overlay" class="overlay visible">
+        <h1>STARBOUND SPRINT</h1>
+        <p>星の門を目指す、1ステージ完結の横スクロールアクション。</p>
+        <button id="startButton" type="button">スタート</button>
+        <p class="help">キーボード：← → / A D、ジャンプ：Space / W / ↑</p>
+      </div>
+    </section>
+    <section class="touch-controls" aria-label="タッチ操作">
+      <div class="move-controls">
+        <button class="control" data-control="left" aria-label="左へ移動">◀</button>
+        <button class="control" data-control="right" aria-label="右へ移動">▶</button>
+      </div>
+      <button class="control jump" data-control="jump" aria-label="ジャンプ">JUMP</button>
+    </section>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
